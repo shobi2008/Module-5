@@ -12,8 +12,42 @@ To write a **NumPy** program that sorts the elements in each column of a given 2
 5. **Display Output**: Print the original array and the column-wise sorted array.
 
 ## 🧾 Program
-Add code here
+```python
+import numpy as np
+
+rows = int(input("Enter number of rows: "))
+cols = int(input("Enter number of columns: "))
+
+print("Enter the elements row by row:")
+elements = []
+for _ in range(rows):
+    row = list(map(int, input().split()))
+    elements.append(row)
+
+arr = np.array(elements)
+sorted_arr = np.sort(arr, axis=0)
+
+print("Original 2D Array:")
+print(arr)
+print("Column-wise Sorted 2D Array:")
+print(sorted_arr)
+```
 
 ## Output
-
+```
+Enter number of rows: 3
+Enter number of columns: 3
+Enter the elements row by row:
+9 4 7
+2 8 1
+6 3 5
+Original 2D Array:
+[[9 4 7]
+ [2 8 1]
+ [6 3 5]]
+Column-wise Sorted 2D Array:
+[[2 3 1]
+ [6 4 5]
+ [9 8 7]]
+```
 ## Result
